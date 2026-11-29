@@ -12,7 +12,8 @@
     "eza@latest",
     "herdr@latest",
     "sandbox-runtime@latest",
-    "hunk@latest"
+    "hunk@latest",
+    "rtk@latest"
   ],
   "shell": {
     "init_hook": [],
