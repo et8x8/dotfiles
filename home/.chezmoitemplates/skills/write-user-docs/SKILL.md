@@ -1,6 +1,6 @@
 ---
 name: write-user-docs
-description: Write user-facing documents (setup guides, tutorials, how-tos, READMEs, explanations) that a reader with no prior knowledge can understand by reading from the top, and, for procedures, complete by following from the top. Identifies the target reader first, never introduces unexplained jargon or abbreviations, labels every file's contents with its path, shows the directory structure, and runs the steps to verify them. Use whenever writing or revising a user-facing document, even if the user does not ask for beginner-friendliness.
+description: Write user-facing documents (setup guides, tutorials, how-tos, READMEs, explanations) that a reader with no prior knowledge can understand by reading from the top, and, for procedures, complete by following from the top. Identifies the target reader first, writes only what the reader needs, conclusion first, leaving out the writer's thought process, never introduces unexplained jargon or abbreviations, labels every file's contents with its path, shows the directory structure, and runs the steps to verify them. Use whenever writing or revising a user-facing document, even if the user does not ask for beginner-friendliness.
 user-invocable: true
 disable-slash-command: false
 ---
@@ -25,6 +25,16 @@ disable-slash-command: false
 読者が知っているものとして扱うのは、ユーザーが指定したものだけとする。広く知られた技術名や略語でも、指定されていなければ読者は知らないものとして扱う。
 
 文書の冒頭には、対象読者、前提とする知識、事前に用意しておくもの、読み終えたときに理解できること・できるようになることを書く。
+
+## 書く内容を選ぶ
+
+読者が知りたいことを、知りたい順に書く。何を書き何を書かないかは、文書ごとに、読者の立場で「この文書から何を得たいか」を考えて決める。読者が求めているのは結論とその根拠であり、筆者が理解に至った過程ではない。調査や検討の経緯、試行錯誤、採用しなかった案、手順の確認中に起きた失敗と修正は、読者の目的に必要でなければ書かない。全部を説明しようとすると、読者は必要な情報を探しにくくなる。書かない部分を決めることは、読者の利益になる。
+
+不要な情報を書かないことと、書くと決めた情報に説明を足して抜けを無くすことは別の観点である。書くと決めた情報には、以降の節の規則をすべて適用する。
+
+文書の冒頭と各節の冒頭には、結論(その文書や節で何が分かるか、何をするか)を先に書く。
+
+理由を知らないと読者が判断を誤る箇所には、理由を短く添える。読者が変えても困らない任意の選択には、理由を添えない。
 
 ## 構成
 
@@ -77,6 +87,7 @@ disable-slash-command: false
 
 - 括弧内の補足、表、図の中のものも含めて、各用語が、ユーザーが知っているものとして指定したものか、初出より前の本文での説明、初出の段落の直後の短い説明、初出より前の参照先のいずれかがある
 - すべてのファイルの内容に、そのファイルのパスが書いてある
+- 筆者の思考の経緯や、読者がこの文書から得たいことと関係ない情報が無い
 - 各手順が、それより前の手順の結果だけで実行できる
 - コマンドが使うツールが、冒頭の事前に用意しておくものに書いてあるか、それより前の手順でインストールされる(自分の環境で手順が成功しても、ツールが既にインストール済みなら手順の抜けに気づけない)
 
