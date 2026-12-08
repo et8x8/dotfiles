@@ -54,7 +54,7 @@ Orcaなどのワーカーへ調査を依頼する場合、ワーカー側の指�
 Codex CLIを調査担当として使う。なお、この節はCodexで実行してはならない(CodexがCodex CLIを実行してはならない)。
 
 ```sh
-codex exec --model gpt-6-luna --config 'model_reasoning_effort="<EFFORT>"' --dangerously-bypass-approvals-and-sandbox -o "<OUTPUT_FILE>" "<RESEARCH_PROMPT>" < /dev/null
+codex exec --model gpt-6.1-terra --config 'model_reasoning_effort="<EFFORT>"' --dangerously-bypass-approvals-and-sandbox -o "<OUTPUT_FILE>" "<RESEARCH_PROMPT>" < /dev/null
 ```
 
 - `<RESEARCH_PROMPT>` は完全な調査依頼に置き換える。委譲マーカーは含めない。起動されたCodexセッションが「Codexでこのスキルを実行する場合」に従って調査用サブエージェントを作成するため、調査用サブエージェントの推論負荷を `<EFFORT>` と同じ値で依頼に明記する。
@@ -71,7 +71,7 @@ codex exec --model gpt-6-luna --config 'model_reasoning_effort="<EFFORT>"' --dan
 
 ## モデルと推論の負荷
 
-調査担当のモデルには `gpt-6-luna` を指定する。Codexのサブエージェント作成時は、モデルを指定できるよう `fork_turns` を `none` または必要最小限のターン数にする。
+調査担当のモデルには `gpt-6.1-terra` を指定する。Codexのサブエージェント作成時は、モデルを指定できるよう `fork_turns` を `none` または必要最小限のターン数にする。
 
 調査に足りる最低の負荷を選ぶ。
 
