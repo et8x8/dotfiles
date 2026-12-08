@@ -57,7 +57,7 @@ Codex CLIを調査担当として使う。なお、この節はCodexで実行し
 codex exec --model <MODEL> --config 'model_reasoning_effort="<EFFORT>"' --dangerously-bypass-approvals-and-sandbox -o "<OUTPUT_FILE>" "<RESEARCH_PROMPT>" < /dev/null
 ```
 
-- `<MODEL>` は「モデルと推論の負荷」に従い、skill実行時点で利用可能な最新のterraモデルに置き換える。
+- `<MODEL>` は「モデルと推論の負荷」に従って選んだterraモデルに置き換える。候補は起動前に `codex debug models` で確認し、出力のうち `visibility` が `list` のモデルから選ぶ。
 - `<RESEARCH_PROMPT>` は完全な調査依頼に置き換える。委譲マーカーは含めない。起動されたCodexセッションが「Codexでこのスキルを実行する場合」に従って調査用サブエージェントを作成するため、調査用サブエージェントの推論負荷を `<EFFORT>` と同じ値で依頼に明記する。
 - `< /dev/null` は省略しない。`codex exec` は標準入力が端末でない場合、プロンプト引数があっても標準入力をEOFまで読み続けるため、閉じられていない標準入力を渡すと調査が始まらないまま止まる。
 - `<OUTPUT_FILE>` は調査担当の最終報告を書き出すファイルで、調査ごとに新しく作る。エージェント環境がセッション用の一時作業ディレクトリを提供している場合はその中に、ない場合は `mktemp` でOSの一時ディレクトリに作成する。`/tmp` など特定のOSを前提にしたパスを直接書かない。
@@ -72,7 +72,7 @@ codex exec --model <MODEL> --config 'model_reasoning_effort="<EFFORT>"' --danger
 
 ## モデルと推論の負荷
 
-調査担当のモデルには、skill実行時点で利用可能な最新のterraモデルを指定する。Codexのサブエージェント作成時は、モデルを指定できるよう `fork_turns` を `none` または必要最小限のターン数にする。
+調査担当のモデルには、skill実行時点で利用可能な最新のterraモデルを指定する。Codexではサブエージェント作成ツールが示すモデル一覧から選ぶ。モデルIDを記憶や推測で決めない。利用可能なterraモデルを確認できない場合は調査を始めず、確認できなかったことを報告する。Codexのサブエージェント作成時は、モデルを指定できるよう `fork_turns` を `none` または必要最小限のターン数にする。
 
 調査に足りる最低の負荷を選ぶ。
 
