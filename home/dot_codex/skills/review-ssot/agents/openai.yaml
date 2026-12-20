@@ -1,0 +1,7 @@
+interface:
+  display_name: "Review SSOT"
+  short_description: "ssot/design・order・proof の不備や矛盾をレビューする"
+  default_prompt: "Use $review-ssot to review the project's ssot directory without editing the documents or implementing changes."
+
+policy:
+  allow_implicit_invocation: true
